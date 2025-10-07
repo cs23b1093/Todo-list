@@ -19,33 +19,45 @@ function TodoItem({todo}) {
 
   return (
     <div
-    className={`flex border border-black/10 rounded-lg px-3 py-1.5 gap-x-3 shadow-sm shadow-white/50 duration-300  text-black ${todo.completed ? "bg-[#c6e9a7]" : "bg-[#ccbed7]"}`}
+        className={`flex border border-black/10 rounded-lg px-3 py-1.5 gap-x-3 shadow-sm shadow-white/50 duration-300  text-black ${
+            todo.completed ? "bg-[#c6e9a7]" : "bg-[#ccbed7]"
+        }`}
     >
-        <input type="checkbox" 
-        className="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 flex center"
-        checked={todo.completed}
-        onChange={toggleCompleted}
+        <input
+            type="checkbox"
+            className="cursor-pointer"
+            checked={todo.completed}
+            onChange={toggleCompleted}
         />
-        <input type="text" 
-        className={`border outline-none w-full bg-transparent rounded-lg ${isTodoEditable ? "border-black/10 px-2" : "border-transparent"}`}
-        value={todoMsg}
-        onChange={(e) => setTodoMsg(e.target.value)}
-        readOnly={!isTodoEditable}
+        <input
+            type="text"
+            className={`border outline-none w-full bg-transparent rounded-lg ${
+                isTodoEditable ? "border-black/10 px-2" : "border-transparent"
+            } ${todo.completed ? "line-through" : ""}`}
+            value={todoMsg}
+            onChange={(e) => setTodoMsg(e.target.value)}
+            readOnly={!isTodoEditable}
         />
+        {/* Buttons */}
         <button
-        className='inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0 disabled:opacity-50'
-        onClick={() => {
-            if (todo.completed) return
-            if (isTodoEditable) {
-                editTodo()
-            }else setIsTodoEditable((prev) => !prev)
-        }}
-        disabled={todo.completed}
-        >{isTodoEditable ? "📁": "✏️"}</button>
+            className="inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0 disabled:opacity-50"
+            onClick={() => {
+                if (todo.completed) return;
+
+                if (isTodoEditable) {
+                    editTodo();
+                } else setIsTodoEditable((prev) => !prev);
+            }}
+            disabled={todo.completed}
+        >
+            {isTodoEditable ? "📁" : "✏️"}
+        </button>
         <button
-        className='inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0'
-        onClick={() => deleteTodo(todo.id)}
-        >❌</button>
+            className="inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0"
+            onClick={() => deleteTodo(todo.id)}
+        >
+            ❌
+        </button>
     </div>
   )
 }
